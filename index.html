@@ -2,36 +2,35 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TikTok GO</title>
-<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1xKQp8RHe3viCpGE5jETQ9zk2u-QaRfLs">
-<link rel="icon" type="image/png" sizes="512x512" href="https://lh3.googleusercontent.com/d/17bUnXwbETL6EGGCptHfAFszXNF1NwjI0">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>売上管理</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2">
+<link rel="icon" type="image/png" sizes="512x512" href="https://lh3.googleusercontent.com/d/1bdfpIXY-d5z7Dm_3wl0pXiDmg_Ez8VEB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TikTok GO">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-title" content="売上管理">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f2ff">
 <meta name="robots" content="noindex, nofollow">
 <style>
-  html, body { margin: 0; height: 100%; background: #0a0a0f; color: #f5f5f7; overflow: hidden;
+  html, body { margin: 0; height: 100%; background: #f4f2ff; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  /* アプリ本体（Google Apps Script）を全画面で埋め込む。埋め込むとGoogleの注意書きが出ない */
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0a0a0f; }
+  /* 売上ダッシュボード（Google Apps Script）を全画面で埋め込む。埋め込むとGoogleの注意書きが出ない */
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f4f2ff; }
   .msg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-  .msg img { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 16px; }
-  .msg p { color: #9b9ba8; font-size: 14px; line-height: 1.7; margin: 0; }
+  .msg p { color: #6b6880; font-size: 14px; line-height: 1.7; margin: 0; }
   .boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; transition: opacity .4s; }
-  .boot img { width: 84px; height: 84px; border-radius: 22px; box-shadow: -4px -3px 0 #25f4ee, 4px 3px 0 #fe2c55; }
+  .boot img, .msg img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 10px 30px rgba(96, 92, 250, .35); }
+  .msg img { margin-bottom: 16px; }
   .boot.hide { opacity: 0; }
 </style>
 </head>
 <body>
-<div class="boot" id="boot"><img src="https://lh3.googleusercontent.com/d/1xKQp8RHe3viCpGE5jETQ9zk2u-QaRfLs" alt=""></div>
-<div class="msg" id="msg"><div><img src="https://lh3.googleusercontent.com/d/1xKQp8RHe3viCpGE5jETQ9zk2u-QaRfLs" alt=""><p>専用のリンクから開いてください。</p></div></div>
+<div class="boot" id="boot"><img src="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2" alt=""></div>
+<div class="msg" id="msg"><div><img src="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2" alt=""><p>専用のリンクから開いてください。</p></div></div>
 <script>
-  // アプリのURL。鍵はこのページのURLの # の後ろから受け取り、ページには書き込まない
-  var APP = 'https://script.google.com/macros/s/AKfycbwlDCxA0k9qN7GB0xr1cI_CWsuNXdX0Twyxevoki0iNsN53ujqFmvz3TgSg1tQShtvmig/exec';
+  // 売上ダッシュボードのURL。鍵はこのページのURLの # の後ろから受け取り、ページには書き込まない
+  var APP = 'https://script.google.com/macros/s/AKfycbzaNAhIt6xygoex5zbjpls4jasiZNhk_fhIOXAIGDr50Qu_6dshxbiH-FGbaINoOp5e/exec';
   var key = (location.hash || '').replace(/^#/, '');
   try { if (key) localStorage.setItem('k', key); else key = localStorage.getItem('k') || ''; } catch (e) {}
   if (!key) {
