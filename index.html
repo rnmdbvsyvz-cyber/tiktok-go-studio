@@ -1,48 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>売上管理</title>
-<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2">
-<link rel="icon" type="image/png" sizes="512x512" href="https://lh3.googleusercontent.com/d/1bdfpIXY-d5z7Dm_3wl0pXiDmg_Ez8VEB">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="売上管理">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f4f2ff">
-<meta name="robots" content="noindex, nofollow">
-<style>
-  html, body { margin: 0; height: 100%; background: #f4f2ff; overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  /* 売上ダッシュボード（Google Apps Script）を全画面で埋め込む。埋め込むとGoogleの注意書きが出ない */
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f4f2ff; }
-  .msg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-  .msg p { color: #6b6880; font-size: 14px; line-height: 1.7; margin: 0; }
-  .boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; transition: opacity .4s; }
-  .boot img, .msg img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 10px 30px rgba(96, 92, 250, .35); }
-  .msg img { margin-bottom: 16px; }
-  .boot.hide { opacity: 0; }
-</style>
-</head>
-<body>
-<div class="boot" id="boot"><img src="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2" alt=""></div>
-<div class="msg" id="msg"><div><img src="https://lh3.googleusercontent.com/d/1OAOjwOv70dFnRn-PB6_J7sB82DOOJMa2" alt=""><p>専用のリンクから開いてください。</p></div></div>
-<script>
-  // 売上ダッシュボードのURL。鍵はこのページのURLの # の後ろから受け取り、ページには書き込まない
-  var APP = 'https://script.google.com/macros/s/AKfycbzaNAhIt6xygoex5zbjpls4jasiZNhk_fhIOXAIGDr50Qu_6dshxbiH-FGbaINoOp5e/exec';
-  var key = (location.hash || '').replace(/^#/, '');
-  try { if (key) localStorage.setItem('k', key); else key = localStorage.getItem('k') || ''; } catch (e) {}
-  if (!key) {
-    document.getElementById('boot').style.display = 'none';
-    document.getElementById('msg').style.display = 'flex';
-  } else {
-    var f = document.createElement('iframe');
-    f.src = APP + '?k=' + encodeURIComponent(key);
-    f.setAttribute('allow', 'clipboard-write; web-share');
-    f.onload = function () { setTimeout(function () { document.getElementById('boot').classList.add('hide'); }, 300); };
-    document.body.appendChild(f);
-  }
-</script>
-</body>
-</html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Studio</title><meta name="robots" content="noindex">
+<style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#0a0a0f;color:#f5f5f7;line-height:1.8}
+main{max-width:640px;margin:0 auto;padding:56px 20px}h1{font-size:28px;margin:0 0 8px}p{color:#b4b4c0}a{color:#25f4ee}</style></head>
+<body><main>
+<h1>Post Studio</h1>
+<p>Post Studio is a private tool used by its owner to manage their own TikTok accounts. It reads the owner's own profile statistics and the view, like, comment and share counts of the owner's own public posts, and records them in the owner's private spreadsheet. It does not post content and is not offered to other users.</p>
+<p>Post Studio は、運営者が自分のTikTokアカウントを管理するための個人用ツールです。運営者本人のプロフィールの数値と、本人の公開投稿の再生数・いいね・コメント・シェア数を読み取り、本人専用のスプレッドシートに記録します。投稿は行わず、他の方には提供していません。</p>
+<p><a href="terms.html">Terms of Service</a> ・ <a href="privacy.html">Privacy Policy</a></p>
+</main></body></html>
