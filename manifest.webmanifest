@@ -1,0 +1,12 @@
+{
+  "name": "TikTok GO 投稿管理",
+  "short_name": "TikTok GO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    { "src": "https://lh3.googleusercontent.com/d/1xKQp8RHe3viCpGE5jETQ9zk2u-QaRfLs", "sizes": "180x180", "type": "image/png" },
+    { "src": "https://lh3.googleusercontent.com/d/17bUnXwbETL6EGGCptHfAFszXNF1NwjI0", "sizes": "512x512", "type": "image/png" }
+  ]
+}
